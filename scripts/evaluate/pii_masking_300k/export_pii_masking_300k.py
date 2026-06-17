@@ -1,6 +1,6 @@
 """export_pii_masking_300k.py"""
 from datasets import load_dataset
-from read_token import read_huggingface_token
+from .read_token import read_huggingface_token
 
 def load_hugging_face_dataset(set_size=10):
     """Load pii-masking-300k dataset from hugging face"""

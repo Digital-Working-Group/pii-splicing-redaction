@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pii-splicing-redaction"
+version = "0.1.0"
+description = "Redacts PII info from text sets"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+    "ollama>=0.4.7",
+    "beautifulsoup4>=4.14.0",
+    "rich>=14.0.0",
+]
+
+[project.optional-dependencies]
+evaluation = [
+    "datasets>=3.1.0",
+    "pandas>=1.5",
+]
+
+[tool.poetry]
+name = "pii-splicing-redaction"
+version = "0.1.0"
+description = "Redacts PII info from text sets"
+readme = "README.md"
+license = "MIT"
+authors = ["Framingham Heart Study Brain Aging Program"]
+
+[tool.poetry.dependencies]
+python = ">=3.9"
+ollama = ">=0.4.7"
+beautifulsoup4 = ">=4.14.0"
+rich = ">=14.0.0"
+datasets = { version = ">=3.1.0", optional = true }
+pandas = { version = ">=1.5", optional = true }
+
+[tool.poetry.extras]
+evaluation = ["datasets", "pandas"]
+
+[[tool.poetry.packages]]
+include = "process"
+from = "scripts"
+
+[[tool.poetry.packages]]
+include = "config"
+from = "scripts"
+
+[[tool.poetry.packages]]
+include = "evaluate"
+from = "scripts"
+
+[tool.setuptools.packages.find]
+where = ["scripts"]
+include = ["*"]
