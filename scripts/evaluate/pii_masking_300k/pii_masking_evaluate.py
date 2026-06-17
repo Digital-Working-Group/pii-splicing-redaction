@@ -8,7 +8,7 @@ import os
 import sys
 from datetime import datetime
 import pandas as pd
-from export_pii_masking_300k import load_hugging_face_dataset
+from .export_pii_masking_300k import load_hugging_face_dataset
 
 def calc_summary_metrics(counts_dict):
     """
